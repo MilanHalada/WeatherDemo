@@ -1,0 +1,41 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  fake-weather-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.fake-weather
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      FailRate: "0.2"
+    ports:
+      - "5055:8080"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+      fake-weather-api:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Redis__Enabled: "true"
+      Redis__ConnectionString: redis:6379
+      WeatherApi__BaseUrl: http://fake-weather-api:8080/
+      Jwt__Issuer: WeatherDemo
+      Jwt__Audience: WeatherDemo.Clients
+      Jwt__SigningKey: WeatherDemo_Dev_Signing_Key_Change_Me_32+
+    ports:
+      - "5080:8080"

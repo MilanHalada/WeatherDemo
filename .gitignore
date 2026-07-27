@@ -1,0 +1,40 @@
+# Build
+**/bin/
+**/obj/
+**/out/
+*.dll
+*.exe
+*.pdb
+
+# IDE / tooling
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# Local .NET CLI home (DOTNET_CLI_HOME in this repo)
+.dotnet/
+
+# Test / coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Secrets / local overrides
+appsettings.*.local.json
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

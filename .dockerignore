@@ -1,0 +1,9 @@
+**/.dotnet
+**/bin
+**/obj
+**/.git
+**/TestResults
+**/coverage
+README.md
+k8s
+.dockerignore
